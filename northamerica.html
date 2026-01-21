@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>북아메리카 여행 탐험 - 여행과 우리</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gamja+Flower&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ef4444;
+      --bg: #fef2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Jua', sans-serif;
+      background: linear-gradient(135deg, #fee2e2 0%, #fef2f2 100%);
+      color: #450a0a;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1473163928189-3f40ddc74aed?auto=format&fit=crop&w=1600&q=80') center/cover;
+      height: 350px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      position: relative;
+      padding-bottom: 40px;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      padding: 10px 20px;
+      border-radius: 999px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: 0.3s;
+      z-index: 100;
+    }
+
+    .back-btn:hover {
+      background: rgba(0, 0, 0, 0.5);
+      transform: translateX(-5px);
+    }
+
+    .hero h1 {
+      font-family: 'Gamja Flower', cursive;
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: -60px auto 60px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .search-box {
+      background: white;
+      padding: 25px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 40px;
+      display: flex;
+    }
+
+    input {
+      flex: 1;
+      padding: 16px 24px;
+      border: 1px solid #fecaca;
+      border-radius: 16px;
+      font-size: 18px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #fee2e2;
+      height: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+    }
+
+    .title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #450a0a;
+      line-height: 1.3;
+    }
+
+    .place-info {
+      font-size: 0.9rem;
+      color: #dc2626;
+      font-weight: 700;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      font-size: 11px;
+      background: #fff1f1;
+      color: #991b1b;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      text-align: center;
+      transition: 0.3s;
+      margin-top: auto;
+    }
+
+    .btn:hover {
+      background: #dc2626;
+      box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hero">
+    <a href="world_map.html" class="back-btn">← 지도로 돌아가기</a>
+    <h1>북아메리카 여행 탐험</h1>
+    <p>거대한 대도시와 웅장한 대자연의 조화</p>
+  </div>
+  <main>
+    <div class="search-box"><input id="q" type="search" placeholder="보고 싶은 나라나 명소를 검색해 보세요..." /></div>
+    <div id="grid" class="grid"></div>
+  </main>
+  <script>
+    const items = [
+      { query: "New York City Guide official 4k", title: "New York City Guide 🇺🇸 (뉴욕 가이드)", place: "미국·뉴욕", tags: ["타임스퀘어", "랜드마크", "도시"] },
+      { query: "Los Angeles Guide official 4k", title: "Los Angeles Guide 🇺🇸 (로스앤젤레스 가이드)", place: "미국·LA", tags: ["할리우드", "해변", "영화"] },
+      { query: "Vancouver Travel Guide official 4k", title: "Vancouver Travel Guide 🇨🇦 (밴쿠버 가이드)", place: "캐나다·밴쿠버", tags: ["자연", "도시", "평화"] },
+      { query: "Grand Canyon Guide official 4k", title: "Grand Canyon Guide 🇺🇸 (그랜드 캐니언)", place: "미국·나바호", tags: ["대협곡", "자연", "경이로움"] },
+      { query: "San Francisco Guide official 4k", title: "San Francisco Guide 🇺🇸 (샌프란시스코 가이드)", place: "미국·SF", tags: ["금문교", "안개", "자유"] },
+      { query: "Mexico City Guide official 4k", title: "Mexico City Guide 🇲🇽 (멕시코시티 가이드)", place: "멕시코·시티", tags: ["역사", "문화", "정열"] }
+    ];
+    const grid = document.getElementById("grid");
+    const q = document.getElementById("q");
+    function escapeHtml(str) { return String(str ?? "").replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m])); }
+    function render() {
+      const query = q.value.toLowerCase();
+      const filtered = items.filter(it => `${it.title} ${it.place} ${it.tags.join(" ")}`.toLowerCase().includes(query));
+      grid.innerHTML = filtered.map(it => `
+                <div class="card">
+                    <div class="place-info">📍 ${escapeHtml(it.place)}</div>
+                    <h2 class="title">${escapeHtml(it.title)}</h2>
+                    <div class="tags">${it.tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("")}</div>
+                    <a class="btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.query)}" target="_blank" rel="noopener">유튜브에서 보기</a>
+                </div>
+            `).join("");
+    }
+    q.addEventListener("input", render);
+    render();
+  </script>
+</body>
+
+</html>

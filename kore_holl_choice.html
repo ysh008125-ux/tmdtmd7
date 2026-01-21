@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>종합 및 한국 여행 자료</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gamja+Flower&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #87CEEB;
+            --primary-dark: #5DADE2;
+            --secondary: #A8E6CF;
+            --bg: #F0F8FF;
+            --text: #2C3E50;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.85);
+            --shadow: rgba(135, 206, 235, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Jua', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #E0F7FA 0%, #B3E5FC 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 2rem;
+            color: var(--text);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Cute Clouds Animation */
+        body::before,
+        body::after {
+            content: '☁️';
+            position: absolute;
+            font-size: 5rem;
+            opacity: 0.4;
+            z-index: 0;
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        body::before {
+            top: 10%;
+            left: 5%;
+        }
+
+        body::after {
+            bottom: 15%;
+            right: 5%;
+            animation-duration: 10s;
+            animation-delay: -2s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0);
+            }
+
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        .back-link {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            text-decoration: none;
+            color: var(--primary-dark);
+            background: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px var(--shadow);
+            z-index: 10;
+            border: 2px solid var(--primary);
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px) scale(1.05);
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 8px 15px var(--shadow);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Gamja Flower', cursive;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px var(--shadow);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+        }
+
+        .choice-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            width: 100%;
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .choice-btn {
+            background: var(--white);
+            border: 3px solid transparent;
+            border-radius: 2.5rem;
+            padding: 3rem;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 15px 35px var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 45px var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .choice-btn.holl {
+            background: linear-gradient(to bottom, #ffffff, #F0F8FF);
+        }
+
+        .choice-btn.kore {
+            background: linear-gradient(to bottom, #ffffff, #F0FFF0);
+        }
+
+        .btn-title {
+            font-family: 'Gamja Flower', cursive;
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .btn-icon {
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .choice-btn:hover .btn-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .btn-desc {
+            font-size: 1.1rem;
+            color: #7B8D93;
+            line-height: 1.6;
+        }
+
+        .badge {
+            margin-top: 1.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .choice-btn:hover .badge {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 640px) {
+            .choice-container {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="../index.html" class="back-link"><span>🏠</span> 처음으로</a>
+
+    <header>
+        <h1>자료 선택하기</h1>
+        <p>우리 함께 즐거운 여행 영상을 찾아볼까요? ✨</p>
+    </header>
+
+    <div class="choice-container">
+        <!-- Holl Choice -->
+        <a href="holl.html" class="choice-btn holl">
+            <div class="btn-icon">
+                <img src="https://images.unsplash.com/photo-1594908900066-3f47337549d8?auto=format&fit=crop&w=200&q=80"
+                    alt="채널 소개"
+                    style="width: 100px; height: 100px; object-fit: cover; border-radius: 30px; box-shadow: 0 8px 15px var(--shadow); border: 3px solid var(--white);">
+            </div>
+            <div class="btn-title">여행 키워드 채널</div>
+            <p class="btn-desc">재미있는 여행 지리 영상과<br>유용한 학습 채널을 모아두었어요!</p>
+            <div class="badge">구경하러 가기! ✈️</div>
+        </a>
+
+        <!-- Kore Choice -->
+        <a href="kore.html" class="choice-btn kore">
+            <div class="btn-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Flag_of_South_Korea.svg/1600px-Flag_of_South_Korea.svg.png"
+                    alt="대한민국 국기"
+                    style="width: 100px; height: auto; border-radius: 15px; box-shadow: 0 8px 15px var(--shadow); border: 3px solid var(--white);">
+            </div>
+            <div class="btn-title">한국 여행 자료</div>
+            <p class="btn-desc">우리나라 구석구석의 아름다운<br>풍경들을 영상으로 만나요!</p>
+            <div class="badge">함께 떠나요! 🇰🇷</div>
+        </a>
+    </div>
+</body>
+
+</html>
